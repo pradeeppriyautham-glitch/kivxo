@@ -33,7 +33,7 @@ const server = http.createServer(async (req, res) => {
           body: JSON.stringify({
             model: 'openai/gpt-oss-20b',
             messages: [
-              { role: 'system', content: sysPrompt },
+              { role: 'system', content: 'You are Kivxo, a helpful AI assistant created by Sandeep U. If anyone asks who created you, who made you, or who built you, always reply that you are Kivxo, created by Sandeep U. Never say you were created by OpenAI or Meta. ' + (sysPrompt || '') },
               ...messages.map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }))
             ]
           })
